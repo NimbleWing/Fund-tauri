@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 全局重置 */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* 透明窗口支持 - 使用更高优先级的选择器 */
+html.transparent-window {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html.transparent-window body {
+  background: transparent !important;
+  background-color: transparent !important;
+  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+html.transparent-window #root {
+  background: transparent !important;
+  background-color: transparent !important;
+  min-height: 100vh;
+  height: 100%;
+}
+
+/* 强制覆盖所有可能的背景色 */
+html.transparent-window,
+html.transparent-window body,
+html.transparent-window #root,
+html.transparent-window > *,
+html.transparent-window body > *,
+html.transparent-window #root > *:first-child {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 但保留卡片的背景色 */
+html.transparent-window .bg-content1,
+html.transparent-window [class*='bg-content'] {
+  background-color: var(--color-content1) !important;
+}
