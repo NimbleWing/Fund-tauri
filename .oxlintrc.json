@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "oxc"],
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "overrides": [
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ],
+  "rules": {
+    // "no-console": "error",
+    "typescript/no-explicit-any": "error",
+    "eslint/no-unused-vars": "error",
+    "oxc/uninvoked-array-callback": "error"
+  }
+}
