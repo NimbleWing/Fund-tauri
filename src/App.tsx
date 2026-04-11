@@ -4,6 +4,7 @@ import { RouterProvider } from 'react-router-dom';
 import { showError } from '@/utils/toast';
 
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { UpdateModal } from './components/UpdateModal';
 import { LockScreen } from './features/auth';
 import { router } from './router';
 import { useAuthStore } from './stores/auth';
@@ -39,6 +40,7 @@ function App() {
   return (
     <ErrorBoundary>
       <RouterProvider router={router} />
+      <UpdateModal />
     </ErrorBoundary>
   );
 }

@@ -24,6 +24,7 @@
     "core:webview:default",
     "core:tray:default",
     "opener:default",
-    "global-shortcut:default"
+    "global-shortcut:default",
+    "updater:default"
   ]
 }

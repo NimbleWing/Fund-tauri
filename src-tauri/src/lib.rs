@@ -51,6 +51,7 @@ pub fn run() {
 
   tauri::Builder::default()
     .plugin(tauri_plugin_opener::init())
+    .plugin(tauri_plugin_updater::Builder::new().build())
     .plugin(
       GlobalShortcutBuilder::new()
         .with_handler(setup::global_shortcut_handler)
@@ -96,6 +97,8 @@ pub fn run() {
       commands::auth::remove_password,
       commands::auth::has_password,
       scheduler::trigger_self_check,
+      commands::updater::check_for_updates,
+      commands::updater::download_update,
     ])
     .run(tauri::generate_context!())
     .expect("error while running tauri application");

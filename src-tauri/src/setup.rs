@@ -1,4 +1,5 @@
 use crate::commands::settings::{parse_shortcut, CURRENT_POSITION_SHORTCUT};
+use crate::commands::updater::check_for_updates;
 use crate::database;
 use crate::scheduler;
 use sqlx::SqlitePool;
@@ -9,6 +10,7 @@ use tauri::{
   AppHandle, Manager, WindowEvent,
 };
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutEvent, ShortcutState};
+use tokio::time::{interval, Duration};
 use tokio_util::sync::CancellationToken;
 use tracing::{error, info, warn};
 
@@ -54,6 +56,10 @@ pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
 
   // 读取并应用浮窗置顶设置
   spawn_apply_float_top_setting(app.handle(), pool);
+
+  // 启动更新检查器（启动时检查 + 定时检查）
+  let app_handle = app.handle().clone();
+  spawn_startup_update_check(app_handle);
 
   Ok(())
 }
@@ -254,6 +260,27 @@ fn register_global_shortcut(app: &tauri::AppHandle) {
   }
 }
 
+fn spawn_startup_update_check(app: AppHandle) {
+  tauri::async_runtime::spawn(async move {
+    tokio::time::sleep(Duration::from_secs(5)).await;
+
+    info!("启动时检查更新...");
+    match check_for_updates(app.clone()).await {
+      Ok(Some(info)) => {
+        info!(version = %info.version, "发现新版本");
+      }
+      Ok(None) => {
+        info!("当前已是最新版本");
+      }
+      Err(e) => {
+        error!(error = %e, "检查更新失败");
+      }
+    }
+
+    spawn_update_checker(app);
+  });
+}
+
 fn spawn_apply_float_top_setting(app: &AppHandle, pool: SqlitePool) {
   if let Some(window) = app.get_webview_window("position-float") {
     tauri::async_runtime::spawn(async move {
@@ -269,4 +296,32 @@ fn spawn_apply_float_top_setting(app: &AppHandle, pool: SqlitePool) {
       }
     });
   }
+}
+
+fn spawn_update_checker(app: AppHandle) {
+  tauri::async_runtime::spawn(async move {
+    let check_interval = interval(Duration::from_secs(4 * 60 * 60));
+
+    tokio::select! {
+      _ = async {
+        let mut tick = check_interval;
+        loop {
+          tick.tick().await;
+          info!("开始定期检查更新...");
+          match check_for_updates(app.clone()).await {
+            Ok(Some(info)) => {
+              info!(version = %info.version, "发现新版本");
+            }
+            Ok(None) => {
+              info!("当前已是最新版本");
+            }
+            Err(e) => {
+              error!(error = %e, "检查更新失败");
+            }
+          }
+        }
+      } => {}
+    }
+  });
+  info!("定时更新检查已启动");
 }
