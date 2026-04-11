@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "notes": "See CHANGELOG.md for release notes",
+  "pub_date": "2026-04-11T06:11:27.957Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTejhYR3ZuVHNPVHI1T2Q2L2pPRVBPbmZYWmJyTkY1RjhkNjdQcDF6T2YvMUZPZ01zcVZOWmc0emxFdGRMK3FLc3FGSGg2Qm9xUktHc2t6UklZSFBFZnBoM2l4RStJdXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzc1ODg3ODgzCWZpbGU6ZnVuZC10YXVyaV8wLjEuMF94NjRfZW4tVVMubXNpClNralM1Zk5KQkxDdTBlTFkrYWNNSUZEUVViQk11RFBzN0VvNjU5U0xYRUdCZUR4YkVJTHFySjJpaFBtOWxuSDFxMHNxYjJNdmd5WG4yZGZXeVMwL0FnPT0K",
+      "url": "https://github.com/NimbleWing/Fund-tauri/releases/download/v0.1.1/fund-tauri_0.1.0_x64_en-US.msi"
+    },
+    "windows-x86_64-msi": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTejhYR3ZuVHNPVHI1T2Q2L2pPRVBPbmZYWmJyTkY1RjhkNjdQcDF6T2YvMUZPZ01zcVZOWmc0emxFdGRMK3FLc3FGSGg2Qm9xUktHc2t6UklZSFBFZnBoM2l4RStJdXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzc1ODg3ODgzCWZpbGU6ZnVuZC10YXVyaV8wLjEuMF94NjRfZW4tVVMubXNpClNralM1Zk5KQkxDdTBlTFkrYWNNSUZEUVViQk11RFBzN0VvNjU5U0xYRUdCZUR4YkVJTHFySjJpaFBtOWxuSDFxMHNxYjJNdmd5WG4yZGZXeVMwL0FnPT0K",
+      "url": "https://github.com/NimbleWing/Fund-tauri/releases/download/v0.1.1/fund-tauri_0.1.0_x64_en-US.msi"
+    },
+    "windows-x86_64-nsis": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTejhYR3ZuVHNPVHVuWG10SUNabm1uRXVicy90N1Y1cE9CYUlBR04ydXFyQVJDMnVwQkxLbEJqQzRKbnZ3WHN1SzU4dXdoVC9OWmhETWZOTnIrT3hSR0cvckFTR0llcGdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzc1ODg3ODgzCWZpbGU6ZnVuZC10YXVyaV8wLjEuMF94NjQtc2V0dXAuZXhlCmxxZ0FwY0x0ck5IS09KdHRiU3p5aWkwZFpuWENmbkp5eGR4UzdzUitkMkc3b2xGNm9aYkpNdFhHYWduTW53cHQxeDFlczJDeWhoVjVtcVRxRXVIRUR3PT0K",
+      "url": "https://github.com/NimbleWing/Fund-tauri/releases/download/v0.1.1/fund-tauri_0.1.0_x64-setup.exe"
+    }
+  }
+}
