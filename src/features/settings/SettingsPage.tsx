@@ -5,14 +5,14 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { settingsApi, type BackgroundStyle, type NonTradingDay } from '@/api';
 import { authApi } from '@/api/auth';
 import { LoadingSpinner } from '@/components/ui';
-import { useUpdater } from '@/hooks/useUpdater';
 import { useAuthStore } from '@/stores/auth';
+import { useUpdaterStore } from '@/stores/updater';
 import { showSuccess, showError } from '@/utils/toast';
 
 export function SettingsPage() {
   const [loading, setLoading] = useState(true);
   const { authEnabled, checkAuth } = useAuthStore();
-  const { checkUpdates } = useUpdater();
+  const { checkUpdates } = useUpdaterStore();
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');

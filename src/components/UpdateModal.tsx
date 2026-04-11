@@ -1,7 +1,7 @@
-import { useUpdater } from '@/hooks/useUpdater';
+import { useUpdaterStore } from '@/stores/updater';
 
 export function UpdateModal() {
-  const { status, info, downloadAndInstall, closeModal } = useUpdater();
+  const { status, info, downloadAndInstall, closeModal } = useUpdaterStore();
 
   const isOpen = status !== 'idle';
 
