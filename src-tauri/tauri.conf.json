@@ -54,7 +54,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDIwNTY4NTJCN0Q1RUZGNjMKUldSai8xNTlLNFZXSUJlV1ppYjBjOTUzTXYyeVlvL2E1cXpyamJQc29TaU1sc3F2NVhMSHRJNWYK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRFMEUzQjlEQUY3MUYxQjMKUldTejhYR3ZuVHNPVGtBaVMxTjkzOGJyYkwrUklOcmc1dlI4NXJtdzVKQUJKUmNtdG5GcnFKeDEK",
       "endpoints": [
         "https://github.com/NimbleWing/Fund-tauri/releases/latest/download/latest.json"
       ],
