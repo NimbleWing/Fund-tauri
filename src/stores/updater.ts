@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { checkForUpdates, downloadUpdate, UpdateInfo } from '@/api/updater';
+import { showSuccess } from '@/utils/toast';
 
 export type UpdateStatus =
   | 'idle'
@@ -30,6 +31,7 @@ export const useUpdaterStore = create<UpdaterStore>((set) => ({
         set({ status: 'available', info });
       } else {
         set({ status: 'idle', info: null });
+        showSuccess('当前已是最新版本');
       }
     } catch {
       set({ status: 'error', info: null });
