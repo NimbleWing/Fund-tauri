@@ -1,3 +1,4 @@
+pub mod app_info;
 pub mod auth;
 pub mod fund;
 pub mod index;

@@ -5,6 +5,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { settingsApi, type BackgroundStyle, type NonTradingDay } from '@/api';
 import { authApi } from '@/api/auth';
 import { LoadingSpinner } from '@/components/ui';
+import { useAppVersion } from '@/hooks/useAppVersion';
 import { useAuthStore } from '@/stores/auth';
 import { useUpdaterStore } from '@/stores/updater';
 import { showSuccess, showError } from '@/utils/toast';
@@ -13,6 +14,7 @@ export function SettingsPage() {
   const [loading, setLoading] = useState(true);
   const { authEnabled, checkAuth } = useAuthStore();
   const { checkUpdates } = useUpdaterStore();
+  const { version: appVersion } = useAppVersion();
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -557,7 +559,7 @@ export function SettingsPage() {
       <div className="rounded-lg border border-default bg-content1 p-4 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold">更新</h2>
         <div className="flex items-center justify-between">
-          <p className="text-sm text-default-600">基金管理助手 v0.1.0</p>
+          <p className="text-sm text-default-600">基金管理助手 v{appVersion}</p>
           <Button variant="ghost" size="sm" onPress={checkUpdates}>
             检查更新
           </Button>
@@ -568,7 +570,7 @@ export function SettingsPage() {
       <div className="rounded-lg border border-default bg-content1 p-4 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold">关于</h2>
         <div className="space-y-2 text-sm text-default-600">
-          <p>基金管理助手 v0.1.0</p>
+          <p>基金管理助手 v{appVersion}</p>
           <p>通过系统托盘菜单可以快速打开持仓浮动窗口</p>
         </div>
       </div>

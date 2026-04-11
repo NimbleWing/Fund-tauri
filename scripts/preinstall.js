@@ -1,5 +1,4 @@
 import { existsSync, rmSync } from 'fs';
-import { resolve } from 'path';
 
 const pkgManager = process.env.npm_config_user_agent?.includes('pnpm') ? 'pnpm' : 'npm';
 if (pkgManager !== 'pnpm') {

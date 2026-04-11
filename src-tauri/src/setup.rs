@@ -4,6 +4,7 @@ use crate::database;
 use crate::scheduler;
 use sqlx::SqlitePool;
 use std::sync::OnceLock;
+use tauri::Emitter;
 use tauri::{
   menu::{Menu, MenuItem},
   tray::TrayIconBuilder,
@@ -268,6 +269,7 @@ fn spawn_startup_update_check(app: AppHandle) {
     match check_for_updates(app.clone()).await {
       Ok(Some(info)) => {
         info!(version = %info.version, "发现新版本");
+        app.emit("update-available", &info).ok();
       }
       Ok(None) => {
         info!("当前已是最新版本");

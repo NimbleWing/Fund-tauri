@@ -1,6 +1,7 @@
 import { ScrollShadow, Tooltip } from '@heroui/react';
 import { Link, useLocation } from 'react-router-dom';
 
+import { useAppVersion } from '@/hooks/useAppVersion';
 import { useAppStore } from '@/stores/app';
 
 const navItems = [
@@ -127,6 +128,7 @@ const navItems = [
 export function Sidebar() {
   const location = useLocation();
   const { sidebarCollapsed, mobileMenuOpen, setMobileMenuOpen } = useAppStore();
+  const { version } = useAppVersion();
 
   const handleNavClick = () => {
     setMobileMenuOpen(false);
@@ -243,7 +245,7 @@ export function Sidebar() {
       {/* 底部信息 */}
       {!sidebarCollapsed && (
         <div className="border-t border-default/50 p-3">
-          <div className="text-center text-[10px] text-default-400">基金助手 v0.1.0</div>
+          <div className="text-center text-[10px] text-default-400">基金助手 v{version}</div>
         </div>
       )}
     </aside>

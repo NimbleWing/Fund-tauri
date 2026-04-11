@@ -39,10 +39,15 @@ export const useUpdaterStore = create<UpdaterStore>((set) => ({
   downloadAndInstall: async () => {
     set({ status: 'downloading' });
     try {
+      console.log('Starting download...');
       await downloadUpdate();
+      console.log('Download complete');
       set({ status: 'downloaded' });
-    } catch {
+    } catch (e: unknown) {
+      console.error('Download error:', e);
+      const msg = e instanceof Error ? e.message : String(e);
       set({ status: 'error', info: null });
+      alert('下载失败: ' + msg);
     }
   },
 

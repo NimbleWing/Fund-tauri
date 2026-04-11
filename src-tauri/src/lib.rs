@@ -99,6 +99,7 @@ pub fn run() {
       scheduler::trigger_self_check,
       commands::updater::check_for_updates,
       commands::updater::download_update,
+      commands::app_info::get_app_version,
     ])
     .run(tauri::generate_context!())
     .expect("error while running tauri application");

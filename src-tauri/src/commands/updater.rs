@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use tauri::AppHandle;
+use tauri::{AppHandle, Emitter};
 use tauri_plugin_updater::UpdaterExt;
 use tracing::{error, info};
 
@@ -55,13 +55,27 @@ pub async fn download_update(app: AppHandle) -> Result<(), String> {
     .map_err(|e| e.to_string())?
     .ok_or("没有可用更新")?;
 
+  info!("发现可用更新，准备下载...");
+  app.emit("download-progress", "started").ok();
+
   update
     .download_and_install(
       |progress, total| {
         tracing::debug!(progress, total, "下载进度");
+        let percent = if let Some(t) = total {
+          if t > 0 {
+            ((progress as u64) * 100 / t) as u32
+          } else {
+            0
+          }
+        } else {
+          0
+        };
+        app.emit("download-progress", format!("{}%", percent)).ok();
       },
       || {
         info!("更新下载并安装完成");
+        app.emit("download-progress", "complete").ok();
       },
     )
     .await
