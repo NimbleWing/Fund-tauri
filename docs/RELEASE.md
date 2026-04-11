@@ -24,11 +24,55 @@
 
 ### 1.2 配置签名密钥
 
-发布更新需要签名密钥，密钥文件位于：
+发布更新需要签名密钥，密钥文件用于签署安装包，确保更新安全。
+
+#### 1.2.1 生成新密钥（首次设置）
+
+```bash
+# 进入项目目录
+cd D:\NimbleWing\Fund-tauri
+
+# 生成签名密钥（无密码）
+echo "" | pnpm tauri signer generate -w "$env:USERPROFILE\.tauri\my-key.key" --ci --force
+```
+
+生成的密钥文件：
+- 私钥: `C:\Users\ASUS\.tauri\my-key.key`
+- 公钥: `C:\Users\ASUS\.tauri\my-key.key.pub`
+
+#### 1.2.2 配置公钥到项目
+
+1. 复制公钥内容
+2. 编辑 `src-tauri/tauri.conf.json`
+3. 更新 `plugins.updater.pubkey`:
+
+```json
+{
+  "plugins": {
+    "updater": {
+      "pubkey": "你的公钥内容",
+      ...
+    }
+  }
+}
+```
+
+#### 1.2.3 配置私钥到 GitHub Secrets
+
+1. 打开: https://github.com/NimbleWing/Fund-tauri/settings/secrets
+2. 添加或更新 `TAURI_SIGNING_PRIVATE_KEY`:
+   - Name: `TAURI_SIGNING_PRIVATE_KEY`
+   - Value: 私钥文件内容（整个文件内容）
+
+#### 1.2.4 使用已有密钥（推荐）
+
+当前项目已配置好密钥，位于：
 - 私钥: `C:\Users\ASUS\.tauri\test.key`
 - 公钥: `C:\Users\ASUS\.tauri\test.key.pub`
 
-**注意**: 公钥已配置在 `src-tauri/tauri.conf.json` 中，私钥需在 GitHub Secrets 中配置。
+**重要**: 保持密钥一致，不要轻易更换，否则会导致更新验证失败。
+
+---
 
 ### 1.3 更新 GitHub Secrets
 
